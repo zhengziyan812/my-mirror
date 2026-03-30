@@ -5,13 +5,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Pull and Save Image
+      - name: Pull Image
+        # 我们这里尝试拉取最新的正确名称，如果失败会报错提醒
         run: |
-          docker pull stonkx/autoclaw:latest
-          docker save stonkx/autoclaw:latest -o autoclawn.tar
+          docker pull stonkx/autoclawn:latest
+          
+      - name: Save and Compress
+        # 将镜像打包并压缩成 .tar.gz 格式，减小体积方便你下载和上传
+        run: |
+          docker save stonkx/autoclawn:latest | gzip > autoclawn_latest.tar.gz
           
       - name: Upload to GitHub
+        # 将打包好的文件上传到 GitHub Actions 的下载区域
         uses: actions/upload-artifact@v4
         with:
-          name: autoclawn-file
-          path: autoclawn.tar
+          name: autoclawn-ready-file
+          path: autoclawn_latest.tar.gz
+          retention-days: 1
