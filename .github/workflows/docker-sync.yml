@@ -1,0 +1,17 @@
+name: Image Packager
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save Image
+        run: |
+          docker pull stonkx/autoclaw:latest
+          docker save stonkx/autoclaw:latest -o autoclawn.tar
+          
+      - name: Upload to GitHub
+        uses: actions/upload-artifact@v4
+        with:
+          name: autoclawn-file
+          path: autoclawn.tar
